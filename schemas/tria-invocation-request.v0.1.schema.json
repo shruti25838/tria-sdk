@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/tria-invocation-request.v0.1.schema.json",
+  "title": "TRIA Invocation Request (EXPERIMENTAL DRAFT)",
+  "description": "Draft wire form of tria.InvocationRequest, derived from the dataclass and the text_field/content_field validators. Not an authorization token and not an official TRIA schema. Identity in requested_by is declared, not proven.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requested_by",
+    "action",
+    "target"
+  ],
+  "properties": {
+    "schema": {
+      "const": "tria.invocation-request/0.1"
+    },
+    "requested_by": {
+      "$ref": "#/$defs/text"
+    },
+    "action": {
+      "type": "string",
+      "pattern": "[^\\u0009-\\u000d\\u001c-\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000]"
+    },
+    "target": {
+      "$ref": "#/$defs/text"
+    },
+    "context_resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability_requirement"
+      }
+    },
+    "consent_requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/consent_requirement"
+      }
+    },
+    "request_id": {
+      "$ref": "#/$defs/text"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "action_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001f\\u0009-\\u000d\\u001c-\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000](?:[^\\u0000-\\u001f]*[^\\u0000-\\u001f\\u0009-\\u000d\\u001c-\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000])?(?![\\s\\S])"
+    },
+    "capability_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource",
+        "capability"
+      ],
+      "properties": {
+        "resource": {
+          "$ref": "#/$defs/text"
+        },
+        "capability": {
+          "enum": [
+            "STORE",
+            "READ",
+            "DISCLOSE",
+            "DERIVE",
+            "ACT",
+            "DELEGATE"
+          ]
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "satisfied_conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "consent_requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor",
+        "scope"
+      ],
+      "properties": {
+        "actor": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "satisfied_conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    }
+  }
+}
